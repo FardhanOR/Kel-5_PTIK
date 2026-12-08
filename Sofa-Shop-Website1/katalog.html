@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="dashboard">
+  <meta name="design-style" content="atelier">
+  <title>Sofa Shop — Katalog Furniture Sofa Modern &amp; Elegan</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..700;1,400..600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- Header & Navigasi -->
+    <header class="site-header">
+        <div class="container header-inner">
+        <a href="#beranda" class="brand-link" onclick="navigateToSection('beranda', event)">
+            <span class="brand-mark" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                <path d="M4 13V8a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v5"/>
+                <path d="M2 12a2 2 0 0 1 2 2v3h16v-3a2 2 0 0 1 2-2"/>
+                <path d="M6 17v2M18 17v2"/>
+            </svg>
+            </span>
+            <span class="brand-text-group">
+            <span class="brand-name">Sofa Shop</span>
+            <span class="brand-sub">Koleksi Kelompok 5</span>
+            </span>
+        </a>
+
+        <button type="button" class="mobile-menu-toggle" id="mobile-menu-btn" aria-expanded="false" aria-controls="main-nav-wrapper" aria-label="Buka menu navigasi" onclick="toggleMobileMenu()">
+            <i data-lucide="menu" aria-hidden="true"></i>
+        </button>
+
+        <div class="nav-wrapper" id="main-nav-wrapper">
+            <nav aria-label="Navigasi Utama">
+            <ul class="nav-list">
+                <li><a href="index.html class="nav-link active" data-nav="beranda" onclick="navigateToSection('beranda', event)">Beranda</a></li>
+                <li><a href="katalog.html class="nav-link" data-nav="katalog" onclick="navigateToSection('katalog', event)">Katalog</a></li>
+                <li><a href="tentang.html class="nav-link" data-nav="tentang" onclick="navigateToSection('tentang', event)">Tentang Kami</a></li>
+                <li><a href="kontak.html" class="nav-link" data-nav="kontak" onclick="navigateToSection('kontak', event)">Kontak</a></li>
+            </ul>
+            </nav>
+
+            <button type="button" class="cart-nav-btn" onclick="navigateToSection('kontak')">
+            <i data-lucide="shopping-bag" width="16" height="16" aria-hidden="true"></i>
+            <span>Pesanan</span>
+            <span class="cart-count-pill" id="header-cart-count">0</span>
+            </button>
+        </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- BAGIAN 2: KATALOG PRODUK (MAIN CONTENT) -->
+        <section id="katalog" class="catalog-section">
+            <div class="container">
+            <div class="section-header-row reveal">
+                <div class="section-header-copy">
+                <span class="label-voice">02 / Katalog Produk</span>
+                <h2 class="section-title">Kurasi Sofa <em>Modern</em> &amp; Elegan</h2>
+                <p class="lede">Saring berdasarkan tipe ruang, ubah warna kain secara langsung pada kartu, atau buka spesifikasi lengkap setiap unit.</p>
+                </div>
+            </div>
+
+            <div class="catalog-toolbar reveal">
+                <div class="filter-pills" role="group" aria-label="Filter kategori sofa" id="category-filters">
+                <button type="button" class="filter-btn active" data-cat="Semua" onclick="setCategory('Semua')">Semua (8)</button>
+                <button type="button" class="filter-btn" data-cat="Sofa Minimalis" onclick="setCategory('Sofa Minimalis')">Sofa Minimalis (2)</button>
+                <button type="button" class="filter-btn" data-cat="Sofa Kulit" onclick="setCategory('Sofa Kulit')">Sofa Kulit (2)</button>
+                <button type="button" class="filter-btn" data-cat="Sofa L / Sectional" onclick="setCategory('Sofa L / Sectional')">Sofa L / Sectional (2)</button>
+                <button type="button" class="filter-btn" data-cat="Modular & Recliner" onclick="setCategory('Modular & Recliner')">Modular &amp; Recliner (2)</button>
+                </div>
+
+                <div class="toolbar-controls">
+                <div class="field-group">
+                    <label for="catalog-search" class="field-label">Cari Model atau Material</label>
+                    <input type="search" id="catalog-search" class="field-input" placeholder="Contoh: linen, kulit, jati, bouclé..." oninput="setSearchQuery(this.value)">
+                </div>
+                <div class="field-group">
+                    <label for="catalog-sort" class="field-label">Urutkan Harga</label>
+                    <select id="catalog-sort" class="field-select" onchange="setSortOrder(this.value)">
+                    <option value="default">Urutan Kurasi</option>
+                    <option value="price-asc">Harga: Terendah ke Tertinggi</option>
+                    <option value="price-desc">Harga: Tertinggi ke Terendah</option>
+                    </select>
+                </div>
+                <div class="catalog-count" id="catalog-count-label" aria-live="polite">Menampilkan 8 dari 8 produk</div>
+                </div>
+            </div>
+
+            <div class="catalog-grid" id="catalog-grid">
+                <!-- Product cards injected by JS -->
+            </div>
+            </div>
+        </section>
+    </main>
+        
+    <!-- MODAL DETAIL PRODUK -->
+    <div class="modal-backdrop" id="product-modal" role="dialog" aria-modal="true" aria-labelledby="modal-product-title" onclick="handleBackdropClick(event, 'product-modal')">
+        <div class="modal-dialog">
+        <div class="modal-top">
+            <span class="label-voice" id="modal-product-cat">Detail Produk</span>
+            <button type="button" class="modal-close-btn" aria-label="Tutup detail produk" onclick="closeModal('product-modal')">
+            <i data-lucide="x" width="18" height="18" aria-hidden="true"></i>
+            </button>
+        </div>
+        <div class="modal-content-grid">
+            <div class="modal-visual-box">
+            <div id="modal-svg-container" style="width: 100%; display: flex; justify-content: center;"></div>
+            <div class="dim-callout" id="modal-dim-callout">Dimensi: 215 &times; 88 &times; 78 cm</div>
+            <div style="width: 100%;">
+                <div class="field-label" style="margin-bottom: var(--space-xs);">Pilih Warna Pelapis</div>
+                <div class="product-swatches" id="modal-swatches"></div>
+            </div>
+            </div>
+            <div>
+            <h2 class="section-title" id="modal-product-title" style="font-size: 1.75rem;">Nama Sofa</h2>
+            <p class="product-price" id="modal-product-price" style="font-size: 1.45rem; margin-block: var(--space-sm);">Rp 0</p>
+            <p id="modal-product-desc" style="color: var(--on-surface-variant); margin-top: 0;"></p>
+
+            <table class="spec-table">
+                <tbody>
+                <tr>
+                    <th>Dimensi (P &times; L &times; T)</th>
+                    <td id="spec-dim">-</td>
+                </tr>
+                <tr>
+                    <th>Material Rangka</th>
+                    <td id="spec-frame">-</td>
+                </tr>
+                <tr>
+                    <th>Bantalan &amp; Busa</th>
+                    <td id="spec-cushion">-</td>
+                </tr>
+                <tr>
+                    <th>Garansi &amp; Fitur</th>
+                    <td id="spec-warranty">-</td>
+                </tr>
+                </tbody>
+            </table>
+
+            <div style="display: flex; flex-wrap: wrap; gap: var(--space-sm); margin-top: var(--space-lg);">
+                <button type="button" class="btn btn-primary" id="modal-order-btn" onclick="orderFromModal()">
+                <i data-lucide="shopping-bag" width="16" height="16" aria-hidden="true"></i>
+                <span>Simulasi Pesan</span>
+                </button>
+                <button type="button" class="btn btn-secondary" onclick="closeModal('product-modal')">Tutup</button>
+            </div>
+            </div>
+        </div>
+        </div>
+    </div>
+
+    <!-- TOAST NOTIFICATION -->
+    <div class="toast" id="toast" role="status" aria-live="polite">
+        <i data-lucide="check" width="16" height="16" aria-hidden="true"></i>
+        <span id="toast-message">Sofa ditambahkan ke simulasi pesanan.</span>
+    </div>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+    <div class="container">
+        <div class="footer-inner">
+        <div>
+            <h2 class="footer-brand">Sofa Shop</h2>
+            <p class="footer-note">Katalog furniture sofa modern &amp; elegan. Proyek Tugas Pembuatan Website Kelompok 5 &mdash; Tema Produk dan Toko Online.</p>
+        </div>
+        <div class="footer-links">
+            <a href="#beranda" onclick="navigateToSection('beranda', event)">Beranda</a>
+            <a href="#katalog" onclick="navigateToSection('katalog', event)">Katalog</a>
+            <a href="#tentang" onclick="navigateToSection('tentang', event)">Tentang Kami</a>
+            <a href="#kontak" onclick="navigateToSection('kontak', event)">Kontak</a>
+        </div>
+        </div>
+        <div class="footer-bottom">
+        <span>&copy; 2026 Sofa Shop &bull; Kelompok 5 PTIK. Seluruh visual produk berupa ilustrasi vektor orisinal.</span>
+        <button type="button" class="btn btn-subtle" style="min-height: 36px; font-size: 0.7rem;" onclick="navigateToSection('beranda')">Kembali ke Atas</button>
+        </div>
+    </div>
+    </footer>
+
+    <api-shim></api-shim>
+    <script src="js/script.js"></script>
+</body>
+</html>

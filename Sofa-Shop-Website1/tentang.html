@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="dashboard">
+  <meta name="design-style" content="atelier">
+  <title>Sofa Shop — Katalog Furniture Sofa Modern &amp; Elegan</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..700;1,400..600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Header & Navigasi -->
+    <header class="site-header">
+        <div class="container header-inner">
+        <a href="#beranda" class="brand-link" onclick="navigateToSection('beranda', event)">
+            <span class="brand-mark" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                <path d="M4 13V8a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v5"/>
+                <path d="M2 12a2 2 0 0 1 2 2v3h16v-3a2 2 0 0 1 2-2"/>
+                <path d="M6 17v2M18 17v2"/>
+            </svg>
+            </span>
+            <span class="brand-text-group">
+            <span class="brand-name">Sofa Shop</span>
+            <span class="brand-sub">Koleksi Kelompok 5</span>
+            </span>
+        </a>
+
+        <button type="button" class="mobile-menu-toggle" id="mobile-menu-btn" aria-expanded="false" aria-controls="main-nav-wrapper" aria-label="Buka menu navigasi" onclick="toggleMobileMenu()">
+            <i data-lucide="menu" aria-hidden="true"></i>
+        </button>
+
+        <div class="nav-wrapper" id="main-nav-wrapper">
+            <nav aria-label="Navigasi Utama">
+            <ul class="nav-list">
+                <li><a href="index.html class="nav-link active" data-nav="beranda" onclick="navigateToSection('beranda', event)">Beranda</a></li>
+                <li><a href="katalog.html class="nav-link" data-nav="katalog" onclick="navigateToSection('katalog', event)">Katalog</a></li>
+                <li><a href="tentang.html class="nav-link" data-nav="tentang" onclick="navigateToSection('tentang', event)">Tentang Kami</a></li>
+                <li><a href="kontak.html" class="nav-link" data-nav="kontak" onclick="navigateToSection('kontak', event)">Kontak</a></li>
+            </ul>
+            </nav>
+
+            <button type="button" class="cart-nav-btn" onclick="navigateToSection('kontak')">
+            <i data-lucide="shopping-bag" width="16" height="16" aria-hidden="true"></i>
+            <span>Pesanan</span>
+            <span class="cart-count-pill" id="header-cart-count">0</span>
+            </button>
+        </div>
+        </div>
+    </header>
+
+  <main>
+    <!-- BAGIAN 3: TENTANG KAMI (ABOUT US) -->
+    <section id="tentang" class="about-section">
+      <div class="container">
+        <div class="about-grid">
+          <div class="about-story reveal">
+            <div>
+              <span class="label-voice">03 / Tentang Kami</span>
+              <h2 class="section-title" style="margin-top: var(--space-xs);">Filosofi <em>Ketenangan</em> dalam Setiap Jahitan</h2>
+            </div>
+            <p class="lede">
+              Sofa Shop lahir sebagai proyek kurasi digital Kelompok 5 untuk menghadirkan pengalaman memilih furnitur ruang tamu yang tenang, informatif, dan transparan secara teknis.
+            </p>
+            <p>
+              Kami percaya sebuah sofa bukan sekadar tempat duduk, melainkan jangkar visual bagi ruang hidup. Karena itu, seluruh koleksi kami dirancang dalam palet krem hangat, putih murni, abu-abu lembut, dan charcoal yang mudah menyatu dengan arsitektur interior modern maupun klasik.
+            </p>
+
+            <div class="material-list">
+              <div class="material-item">
+                <h3>Rangka &amp; Sambungan Presisi</h3>
+                <p>Kombinasi kayu jati, oak, dan mahoni bersertifikat dengan sambungan pasak dan sekrup baja agar tidak berderit meski dipakai bertahun-tahun.</p>
+              </div>
+              <div class="material-item">
+                <h3>Kenyamanan Ergonomis Berlapis</h3>
+                <p>Lapisan busa High-Resilience D32 dipadukan dengan pegas saku (pocket spring) dan dakron silikon untuk dukungan tulang belakang yang seimbang.</p>
+              </div>
+              <div class="material-item">
+                <h3>Transparansi Dimensi &amp; Perawatan</h3>
+                <p>Setiap kartu katalog menyertakan ukuran akurat (P &times; L &times; T) dan jenis pelapis agar pembeli dapat mencocokkan sofa dengan denah rumah.</p>
+              </div>
+            </div>
+          </div>
+
+          <aside class="team-panel reveal" aria-label="Profil Pengelola Kelompok 5">
+            <div>
+              <span class="label-voice">Profil Pengelola Proyek</span>
+              <h3 class="section-title" style="font-size: 1.55rem; margin-top: var(--space-xs);">Kelompok 5 &mdash; Tugas Website PTIK</h3>
+            </div>
+
+            <div class="project-id-grid">
+              <div>
+                <div class="id-item-label">Kelompok</div>
+                <div class="id-item-val">Kelompok 5</div>
+              </div>
+              <div>
+                <div class="id-item-label">Tema Website</div>
+                <div class="id-item-val">Produk &amp; Toko Online</div>
+              </div>
+              <div>
+                <div class="id-item-label">Nama Website</div>
+                <div class="id-item-val">Sofa Shop</div>
+              </div>
+              <div>
+                <div class="id-item-label">Teknologi</div>
+                <div class="id-item-val">HTML5, CSS3, Vanilla JS</div>
+              </div>
+            </div>
+
+            <div class="team-table-wrap">
+              <table class="team-table">
+                <thead>
+                  <tr>
+                    <th>Peran Kelompok</th>
+                    <th>Kontribusi &amp; Bagian yang Dikerjakan</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Ketua Kelompok</td>
+                    <td>Koordinasi proyek, struktur 4 bagian navigasi, perancangan Beranda, dan penyelarasan alur presentasi.</td>
+                  </tr>
+                  <tr>
+                    <td>Desainer UI/UX</td>
+                    <td>Penentuan palet Krem&ndash;Putih&ndash;Charcoal, tipografi Playfair Display, serta tata letak responsif desktop &amp; mobile.</td>
+                  </tr>
+                  <tr>
+                    <td>Kurator Konten</td>
+                    <td>Penulisan deskripsi, spesifikasi teknis 8 model sofa, pengelompokan 4 kategori, dan bagian Tentang Kami.</td>
+                  </tr>
+                  <tr>
+                    <td>Pengembang Interaktif</td>
+                    <td>Logika filter katalog tanpa reload, modal detail produk, swatch warna dinamis, serta simulasi pemesanan.</td>
+                  </tr>
+                  <tr>
+                    <td>Penguji &amp; Dokumentasi</td>
+                    <td>Pengujian tombol, responsivitas layar, validasi formulir kontak, serta penyusunan dokumentasi proyek.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-inner">
+        <div>
+          <h2 class="footer-brand">Sofa Shop</h2>
+          <p class="footer-note">Katalog furniture sofa modern &amp; elegan. Proyek Tugas Pembuatan Website Kelompok 5 &mdash; Tema Produk dan Toko Online.</p>
+        </div>
+        <div class="footer-links">
+          <a href="#beranda" onclick="navigateToSection('beranda', event)">Beranda</a>
+          <a href="#katalog" onclick="navigateToSection('katalog', event)">Katalog</a>
+          <a href="#tentang" onclick="navigateToSection('tentang', event)">Tentang Kami</a>
+          <a href="#kontak" onclick="navigateToSection('kontak', event)">Kontak</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 Sofa Shop &bull; Kelompok 5 PTIK. Seluruh visual produk berupa ilustrasi vektor orisinal.</span>
+        <button type="button" class="btn btn-subtle" style="min-height: 36px; font-size: 0.7rem;" onclick="navigateToSection('beranda')">Kembali ke Atas</button>
+      </div>
+    </div>
+  </footer>
+
+  <api-shim></api-shim>
+  <script src="js/script.js"></script>
+</body>
+</html>
