@@ -304,41 +304,47 @@ function buildSofaSVG(shape, swatchKey) {
 // =========================================================================
 async function saveState() {
     try {
-    if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
-        await window.notebookAppApi.setAppState(appState);
-    }
+        localStorage.setItem('sofaShopState', JSON.stringify(appState));
+        if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === 'function') {
+            await window.notebookAppApi.setAppState(appState);
+        }
     } catch (e) {
-    // Ignore persistence errors safely
+        // Abaikan error penyimpanan jika diblokir browser
     }
 }
 
 async function initApp() {
     try {
-    if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
-        const saved = await window.notebookAppApi.getAppState();
-        if (saved && typeof saved === `object`) {
-        if (saved.activeCategory) appState.activeCategory = saved.activeCategory;
-        if (typeof saved.searchQuery === `string`) appState.searchQuery = saved.searchQuery;
-        if (saved.sortOrder) appState.sortOrder = saved.sortOrder;
-        if (typeof saved.heroProductIdx === `number`) appState.heroProductIdx = saved.heroProductIdx;
-        if (saved.selectedSwatches) {
-            appState.selectedSwatches = Object.assign({}, appState.selectedSwatches, saved.selectedSwatches);
+        let saved = null;
+        const localData = localStorage.getItem('sofaShopState');
+        if (localData) {
+            saved = JSON.parse(localData);
+        } else if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === 'function') {
+            saved = await window.notebookAppApi.getAppState();
         }
-        if (Array.isArray(saved.cart)) appState.cart = saved.cart;
-        if (Array.isArray(saved.submittedOrders)) appState.submittedOrders = saved.submittedOrders;
+
+        if (saved && typeof saved === 'object') {
+            if (saved.activeCategory) appState.activeCategory = saved.activeCategory;
+            if (typeof saved.searchQuery === 'string') appState.searchQuery = saved.searchQuery;
+            if (saved.sortOrder) appState.sortOrder = saved.sortOrder;
+            if (typeof saved.heroProductIdx === 'number') appState.heroProductIdx = saved.heroProductIdx;
+            if (saved.selectedSwatches) {
+                appState.selectedSwatches = Object.assign({}, appState.selectedSwatches, saved.selectedSwatches);
+            }
+            if (Array.isArray(saved.cart)) appState.cart = saved.cart;
+            if (Array.isArray(saved.submittedOrders)) appState.submittedOrders = saved.submittedOrders;
         }
-    }
     } catch (e) {
-    // Use defaults if loading fails
+        // Gunakan state default jika gagal memuat
     }
 
-    // Sync UI inputs from restored state
-    const searchEl = document.getElementById(`catalog-search`);
+    const searchEl = document.getElementById('catalog-search');
     if (searchEl) searchEl.value = appState.searchQuery;
 
-    const sortEl = document.getElementById(`catalog-sort`);
+    const sortEl = document.getElementById('catalog-sort');
     if (sortEl) sortEl.value = appState.sortOrder;
 
+    updateActiveNavLink();
     updateCategoryButtonsUI();
     renderHeroFeature();
     renderCatalog();
@@ -346,66 +352,66 @@ async function initApp() {
     renderOrderHistory();
     setupScrollObserver();
 
-    if (window.lucide && typeof window.lucide.createIcons === `function`) {
-    window.lucide.createIcons();
+    if (window.lucide && typeof window.lucide.createIcons === 'function') {
+        window.lucide.createIcons();
     }
-    if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
-    window.notebookAppApi.notifyAppReady();
+    if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === 'function') {
+        window.notebookAppApi.notifyAppReady();
     }
 }
 
 // =========================================================================
 // 5. NAVIGASI & SCROLL REVEAL
 // =========================================================================
+const PAGE_ROUTES = {
+    beranda: 'index.html',
+    katalog: 'katalog.html',
+    tentang: 'tentang.html',
+    kontak: 'kontak.html'
+};
+
+function updateActiveNavLink() {
+    const currentFile = window.location.pathname.split('/').pop() || 'index.html';
+    const fileToNav = {
+        'index.html': 'beranda',
+        'katalog.html': 'katalog',
+        'tentang.html': 'tentang',
+        'kontak.html': 'kontak'
+    };
+    const activeKey = fileToNav[currentFile] || 'beranda';
+
+    document.querySelectorAll('.nav-link').forEach(function(link) {
+        link.classList.toggle('active', link.dataset.nav === activeKey);
+    });
+}
+
 function navigateToSection(sectionId, event) {
     if (event) event.preventDefault();
+
+    // Jika tombol "Kembali ke Atas" di footer diklik, gulir ke atas halaman aktif
+    const clickedBtn = event && event.currentTarget ? event.currentTarget : document.activeElement;
+    if (clickedBtn && clickedBtn.textContent && clickedBtn.textContent.includes('Kembali ke Atas')) {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        return;
+    }
+
     const target = document.getElementById(sectionId);
     if (target) {
-    target.scrollIntoView({ behavior: `smooth`, block: `start` });
+        // Jika section ada di halaman yang sama, scroll halus ke section tersebut
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    } else if (PAGE_ROUTES[sectionId]) {
+        // Jika section berada di file HTML lain, arahkan browser berpindah halaman
+        window.location.href = PAGE_ROUTES[sectionId];
+        return;
     }
-    const links = document.querySelectorAll(`.nav-link`);
-    links.forEach(function(link) {
-    if (link.dataset.nav === sectionId) {
-        link.classList.add(`active`);
-    } else {
-        link.classList.remove(`active`);
-    }
-    });
-    // Close mobile menu after clicking
-    const navWrap = document.getElementById(`main-nav-wrapper`);
-    const menuBtn = document.getElementById(`mobile-menu-btn`);
-    if (navWrap && navWrap.classList.contains(`open`)) {
-    navWrap.classList.remove(`open`);
-    if (menuBtn) menuBtn.setAttribute(`aria-expanded`, `false`);
-    }
-}
 
-function toggleMobileMenu() {
-    const navWrap = document.getElementById(`main-nav-wrapper`);
-    const menuBtn = document.getElementById(`mobile-menu-btn`);
-    if (!navWrap || !menuBtn) return;
-    const isOpen = navWrap.classList.toggle(`open`);
-    menuBtn.setAttribute(`aria-expanded`, isOpen ? `true` : `false`);
-}
-
-function setupScrollObserver() {
-    const reveals = document.querySelectorAll(`.reveal`);
-    if (!(`IntersectionObserver` in window)) {
-    reveals.forEach(function(el) { el.classList.add(`visible`); });
-    return;
+    // Tutup menu mobile setelah diklik
+    const navWrap = document.getElementById('main-nav-wrapper');
+    const menuBtn = document.getElementById('mobile-menu-btn');
+    if (navWrap && navWrap.classList.contains('open')) {
+        navWrap.classList.remove('open');
+        if (menuBtn) menuBtn.setAttribute('aria-expanded', 'false');
     }
-    const obs = new IntersectionObserver(function(entries, observer) {
-    entries.forEach(function(entry) {
-        if (entry.isIntersecting) {
-        entry.target.classList.add(`visible`);
-        observer.unobserve(entry.target);
-        }
-    });
-    }, { threshold: 0.08 });
-
-    reveals.forEach(function(el) {
-    obs.observe(el);
-    });
 }
 
 // =========================================================================
