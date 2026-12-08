@@ -1,18 +1,50 @@
-# Sofa Shop - Website Toko Online Furniture (Kelompok 5 PTIK)
+# SofaShop. — Website Toko Online Furniture (Kelompok 5 PTIK)
 
-Website e-commerce katalog toko online sofa modern yang dikembangkan untuk memenuhi tugas besar mata kuliah Pengantar Teknologi Informasi dan Komunikasi (PTIK) - Kelompok 5.
-repository ini dibuat untuk bisa bekerja sama dengan sesama tim kelompok 5 matakuliah PTIK 
+> **"Kenyamanan Mewah untuk Ruang Keluarga Anda"**
 
-## Fitur Utama Website
-1. Multi-Page Architecture:
-   - index.html: Halaman Beranda (Hero section, keunggulan, ulasan, preview produk unggulan).
-   - katalog.html: Halaman Katalog Produk interaktif (Filter kategori, quick view modal).
-   - tentang.html: Halaman Profil Perusahaan & Anggota Kelompok 5.
-   - kontak.html: Form konsultasi interaktif & Informasi lokasi.
-2. Estetika & Desain Clean:
-   - Palette warna: Krem, Putih, Abu-abu, Hitam, dan aksen Warm Sand.
-   - Tipografi elegan kombinasi Playfair Display dan Plus Jakarta Sans.
-3. Animasi & Interaktivitas:
-   - Scroll-triggered reveal animation.
-   - Smooth hover scaling, shadow elevation, dan quick-view modal.
-   - Mobile responsive navigation.
+Website katalog e-commerce furnitur modern yang berfokus pada penjualan berbagai varian sofa. Proyek ini dikembangkan untuk memenuhi tugas besar mata kuliah **Pengantar Teknologi Informasi dan Komunikasi (PTIK)**, Program Studi Teknik Multimedia dan Jaringan, Jurusan Teknik Elektro, Politeknik Negeri Jakarta (2026).
+
+🔗 **Live Demo (CodeSandbox):** [Buka Website SofaShop.](https://459zy5.csb.app/sofa-shop-website/index.html)
+
+---
+
+## 📋 Daftar Isi
+- [Tentang Proyek](#-tentang-proyek)
+- [Fitur Utama](#-fitur-utama)
+- [Struktur Halaman & Proyek](#-struktur-halaman--proyek)
+- [Teknologi yang Digunakan](#-teknologi-yang-digunakan)
+- [Cara Menjalankan Proyek](#-cara-menjalankan-proyek)
+- [Tim Pengembang (Kelompok 5)](#-tim-pengembang-kelompok-5)
+
+---
+
+## 🛋️ Tentang Proyek
+**SofaShop.** dirancang untuk memudahkan calon pembeli—khususnya keluarga muda, pemilik hunian baru, dan pelanggan sofa *custom*—dalam menelusuri serta membandingkan model, material, varian warna, dan harga sofa secara visual dan praktis.
+
+* **Filosofi Desain:** Mengusung palet warna netral (**Krem, Putih, Abu-abu, dan Hitam**) dengan aksen **Warm Sand / Emas Muda** untuk menghadirkan nuansa ruang yang hangat, tenang, dan elegan.
+* **Tipografi:** Mengombinasikan font *serif* (**Playfair Display**) untuk judul yang berkelas dan *sans-serif* (**Plus Jakarta Sans**) agar teks deskripsi tetap nyaman dibaca.
+
+---
+
+## ✨ Fitur Utama
+1. **Multi-Page Architecture:** Terdiri dari 4 halaman utama yang saling terhubung melalui menu navigasi atas (*navbar*).
+2. **Katalog Produk Interaktif:**
+   - **Filter Kategori:** Pengelompokan 8 model sofa ke dalam 4 kategori (*Sofa Minimalis*, *Sofa Kulit*, *Sofa L / Sectional*, serta *Modular & Recliner*).
+   - **Pencarian & Urutkan Harga:** Kolom pencarian berdasarkan nama model atau material (linen, kulit, jati, bouclé) serta fitur pengurutan harga.
+   - **Pratinjau Varian Warna & Quick-View:** Penggantian opsi warna pelapis kain langsung pada kartu produk dan tampilan detail cepat (*quick-view modal*).
+3. **Animasi & Responsivitas:**
+   - *Scroll-triggered reveal animation*, *smooth hover scaling*, dan *shadow elevation*.
+   - Tampilan responsif untuk desktop maupun ponsel lengkap dengan menu *hamburger*.
+4. **Konsultasi & Pemesanan:** Informasi kontak pemesanan langsung via WhatsApp serta form konsultasi interaktif.
+
+---
+
+## 📂 Struktur Halaman & Proyek
+
+```text
+sofa-shop-website/
+├── index.html       # Halaman Beranda (Hero banner, keunggulan, 4 koleksi unggulan, footer)
+├── katalog.html     # Halaman Katalog (Filter kategori, pencarian, 8 model sofa, quick-view modal)
+├── tentang.html     # Halaman Tentang Kami (Filosofi desain, tujuan website, profil Kelompok 5)
+├── kontak.html      # Halaman Kontak (Form konsultasi interaktif, info lokasi & WhatsApp)
+└── README.md        # Dokumentasi proyek
