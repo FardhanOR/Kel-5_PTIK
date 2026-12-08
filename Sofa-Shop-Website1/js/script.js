@@ -388,7 +388,6 @@ function updateActiveNavLink() {
 function navigateToSection(sectionId, event) {
     if (event) event.preventDefault();
 
-    // Jika tombol "Kembali ke Atas" di footer diklik, gulir ke atas halaman aktif
     const clickedBtn = event && event.currentTarget ? event.currentTarget : document.activeElement;
     if (clickedBtn && clickedBtn.textContent && clickedBtn.textContent.includes('Kembali ke Atas')) {
         window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -397,21 +396,46 @@ function navigateToSection(sectionId, event) {
 
     const target = document.getElementById(sectionId);
     if (target) {
-        // Jika section ada di halaman yang sama, scroll halus ke section tersebut
         target.scrollIntoView({ behavior: 'smooth', block: 'start' });
     } else if (PAGE_ROUTES[sectionId]) {
-        // Jika section berada di file HTML lain, arahkan browser berpindah halaman
         window.location.href = PAGE_ROUTES[sectionId];
         return;
     }
 
-    // Tutup menu mobile setelah diklik
     const navWrap = document.getElementById('main-nav-wrapper');
     const menuBtn = document.getElementById('mobile-menu-btn');
     if (navWrap && navWrap.classList.contains('open')) {
         navWrap.classList.remove('open');
         if (menuBtn) menuBtn.setAttribute('aria-expanded', 'false');
     }
+}
+
+function toggleMobileMenu() {
+    const navWrap = document.getElementById('main-nav-wrapper');
+    const menuBtn = document.getElementById('mobile-menu-btn');
+    if (!navWrap || !menuBtn) return;
+    const isOpen = navWrap.classList.toggle('open');
+    menuBtn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+}
+
+function setupScrollObserver() {
+    const reveals = document.querySelectorAll('.reveal');
+    if (!('IntersectionObserver' in window)) {
+        reveals.forEach(function(el) { el.classList.add('visible'); });
+        return;
+    }
+    const obs = new IntersectionObserver(function(entries, observer) {
+        entries.forEach(function(entry) {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('visible');
+                observer.unobserve(entry.target);
+            }
+        });
+    }, { threshold: 0.05 });
+
+    reveals.forEach(function(el) {
+        obs.observe(el);
+    });
 }
 
 // =========================================================================
